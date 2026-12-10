@@ -116,6 +116,8 @@ public class AnnouncementRepositoryAdapter
         entity.priority = announcement.priority();
         entity.url = announcement.url();
         entity.imageUrl = announcement.imageUrl();
+        entity.dismissible = announcement.dismissible();
+        entity.icon = announcement.icon();
     }
 
     private Announcement toDomain(AnnouncementEntity entity) {
@@ -139,7 +141,9 @@ public class AnnouncementRepositoryAdapter
                 entity.endDateTime,
                 entity.priority,
                 entity.url,
-                entity.imageUrl
+                entity.imageUrl,
+                entity.dismissible,
+                entity.icon
         );
     }
 }

@@ -2,6 +2,7 @@ package app.neuland.adapters.outbound.persistence.announcements;
 
 import app.neuland.model.announcement.Announcement;
 import app.neuland.model.announcement.AnnouncementContent;
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.shared.Language;
@@ -104,12 +105,16 @@ class AnnouncementRepositoryAdapterTest {
                 Instant.parse("2026-03-01T00:00:00Z"),
                 9,
                 "https://example.com",
-                "https://example.com/img.png"
+                "https://example.com/img.png",
+                false,
+                AnnouncementIcon.WARNING
         ));
 
         assertEquals(5L, saved.id());
         assertEquals(Set.of(Platform.WEB), saved.platforms());
         assertEquals(9, saved.priority());
+        assertEquals(false, saved.dismissible());
+        assertEquals(AnnouncementIcon.WARNING, saved.icon());
         assertEquals("EN", existing.contents.get(Language.EN).title);
     }
 

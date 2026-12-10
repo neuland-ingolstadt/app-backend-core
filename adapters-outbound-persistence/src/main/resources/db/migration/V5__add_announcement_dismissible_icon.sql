@@ -1,0 +1,3 @@
+ALTER TABLE announcements
+    ADD COLUMN dismissible BOOLEAN NOT NULL DEFAULT true,
+    ADD COLUMN icon VARCHAR(50) NOT NULL DEFAULT 'INFO';

@@ -2,6 +2,7 @@ package app.neuland.implementation.announcements;
 
 import app.neuland.model.announcement.Announcement;
 import app.neuland.model.announcement.AnnouncementContent;
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.auditlog.AuditLogEntry;
@@ -110,7 +111,9 @@ class AnnouncementServiceTest {
                 Instant.parse("2026-03-01T00:00:00Z"),
                 2,
                 "https://example.com",
-                "https://example.com/image.png"
+                "https://example.com/image.png",
+                false,
+                AnnouncementIcon.CRITICAL
         );
         when(announcementRepository.findById(5L)).thenReturn(Optional.of(existing));
         when(announcementRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
