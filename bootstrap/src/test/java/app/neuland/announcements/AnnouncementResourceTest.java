@@ -3,6 +3,7 @@ package app.neuland.announcements;
 import app.neuland.implementation.announcements.AnnouncementNotFoundException;
 import app.neuland.model.announcement.Announcement;
 import app.neuland.model.announcement.AnnouncementContent;
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.shared.Language;
@@ -67,6 +68,8 @@ class AnnouncementResourceTest {
                 .body("announcements.[0].priority", is(1))
                 .body("announcements.[0].url", is(URL))
                 .body("announcements.[0].imageUrl", is(IMAGE_URL))
+                .body("announcements.[0].dismissible", is(true))
+                .body("announcements.[0].icon", is("INFO"))
                 .body("announcements.[1].id", is(2))
                 .body("announcements.[1].url", nullValue())
                 .body("announcements.[1].imageUrl", nullValue());
@@ -201,7 +204,9 @@ class AnnouncementResourceTest {
                 .body("id", is(7))
                 .body("contents.de.title", is("Titel"))
                 .body("url", is(URL))
-                .body("imageUrl", is(IMAGE_URL));
+                .body("imageUrl", is(IMAGE_URL))
+                .body("dismissible", is(true))
+                .body("icon", is("INFO"));
 
         verify(announcementUseCase).create(new Announcement(
                 null,
@@ -215,7 +220,9 @@ class AnnouncementResourceTest {
                 END,
                 1,
                 URL,
-                IMAGE_URL
+                IMAGE_URL,
+                true,
+                AnnouncementIcon.INFO
         ), "test-user");
     }
 
@@ -252,7 +259,9 @@ class AnnouncementResourceTest {
                 .header("Location", endsWith("/announcements/8"))
                 .body("id", is(8))
                 .body("url", nullValue())
-                .body("imageUrl", nullValue());
+                .body("imageUrl", nullValue())
+                .body("dismissible", is(true))
+                .body("icon", is("INFO"));
 
         verify(announcementUseCase).create(new Announcement(
                 null,
@@ -266,7 +275,9 @@ class AnnouncementResourceTest {
                 END,
                 1,
                 null,
-                null
+                null,
+                true,
+                AnnouncementIcon.INFO
         ), "test-user");
     }
 
@@ -376,7 +387,9 @@ class AnnouncementResourceTest {
                 END,
                 5,
                 null,
-                null
+                null,
+                true,
+                AnnouncementIcon.INFO
         ), "test-user");
     }
 
@@ -562,7 +575,9 @@ class AnnouncementResourceTest {
                 END,
                 1,
                 url,
-                imageUrl
+                imageUrl,
+                true,
+                AnnouncementIcon.INFO
         );
     }
 }

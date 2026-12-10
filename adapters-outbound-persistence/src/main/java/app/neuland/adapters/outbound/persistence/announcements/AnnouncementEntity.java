@@ -1,5 +1,6 @@
 package app.neuland.adapters.outbound.persistence.announcements;
 
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.shared.Language;
@@ -61,4 +62,11 @@ public class AnnouncementEntity extends PanacheEntityBase {
 
     @Column(name = "image_url")
     public String imageUrl;
+
+    @Column(nullable = false)
+    public boolean dismissible = true;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    public AnnouncementIcon icon = AnnouncementIcon.INFO;
 }

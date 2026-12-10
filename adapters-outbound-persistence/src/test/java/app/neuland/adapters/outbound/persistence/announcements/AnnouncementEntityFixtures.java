@@ -1,5 +1,6 @@
 package app.neuland.adapters.outbound.persistence.announcements;
 
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.shared.Language;
@@ -27,6 +28,8 @@ final class AnnouncementEntityFixtures {
         entity.startDateTime = Instant.parse("2026-01-01T00:00:00Z");
         entity.endDateTime = Instant.parse("2026-12-31T23:59:59Z");
         entity.priority = 1;
+        entity.dismissible = true;
+        entity.icon = AnnouncementIcon.INFO;
         return entity;
     }
 }

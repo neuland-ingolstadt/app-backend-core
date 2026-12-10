@@ -14,5 +14,7 @@ public record Announcement (
     Instant endDateTime,
     Integer priority,
     String url,
-    String imageUrl
+    String imageUrl,
+    boolean dismissible,
+    AnnouncementIcon icon
 ) {}

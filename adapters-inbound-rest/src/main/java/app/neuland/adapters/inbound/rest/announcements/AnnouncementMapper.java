@@ -2,12 +2,14 @@ package app.neuland.adapters.inbound.rest.announcements;
 
 import app.neuland.backend.core.api.v0.model.AnnouncementContents;
 import app.neuland.backend.core.api.v0.model.AnnouncementCreateRequest;
+import app.neuland.backend.core.api.v0.model.AnnouncementIconEnum;
 import app.neuland.backend.core.api.v0.model.AnnouncementListResponse;
 import app.neuland.backend.core.api.v0.model.AnnouncementPatchRequest;
 import app.neuland.backend.core.api.v0.model.PlatformEnum;
 import app.neuland.backend.core.api.v0.model.UserKindEnum;
 import app.neuland.model.announcement.Announcement;
 import app.neuland.model.announcement.AnnouncementContent;
+import app.neuland.model.announcement.AnnouncementIcon;
 import app.neuland.model.announcement.Platform;
 import app.neuland.model.announcement.UserKind;
 import app.neuland.model.shared.Language;
@@ -35,7 +37,9 @@ record AnnouncementMapper() {
                 request.getEndDateTime(),
                 request.getPriority(),
                 request.getUrl(),
-                request.getImageUrl()
+                request.getImageUrl(),
+                request.getDismissible(),
+                request.getIcon()
         );
     }
 
@@ -49,7 +53,9 @@ record AnnouncementMapper() {
                 request.getEndDateTime(),
                 request.getPriority(),
                 request.getUrl(),
-                request.getImageUrl()
+                request.getImageUrl(),
+                request.getDismissible(),
+                request.getIcon()
         );
     }
 
@@ -73,6 +79,8 @@ record AnnouncementMapper() {
         api.setId(announcement.id());
         api.setUrl(toApiUri(announcement.url()));
         api.setImageUrl(toApiUri(announcement.imageUrl()));
+        api.setDismissible(announcement.dismissible());
+        api.setIcon(toApiIcon(announcement.icon()));
         return api;
     }
 
@@ -85,7 +93,9 @@ record AnnouncementMapper() {
             OffsetDateTime endDateTime,
             Integer priority,
             URI url,
-            URI imageUrl
+            URI imageUrl,
+            Boolean dismissible,
+            AnnouncementIconEnum icon
     ) {
         return new Announcement(
                 id,
@@ -96,7 +106,9 @@ record AnnouncementMapper() {
                 toDomainDateTime(endDateTime),
                 priority,
                 toDomainUrl(url),
-                toDomainUrl(imageUrl)
+                toDomainUrl(imageUrl),
+                toDomainDismissible(dismissible),
+                toDomainIcon(icon)
         );
     }
 
@@ -148,6 +160,17 @@ record AnnouncementMapper() {
         );
     }
 
+    private static boolean toDomainDismissible(Boolean dismissible) {
+        return dismissible == null || dismissible;
+    }
+
+    private static AnnouncementIcon toDomainIcon(AnnouncementIconEnum icon) {
+        if (icon == null) {
+            return AnnouncementIcon.INFO;
+        }
+        return AnnouncementIcon.valueOf(icon.name());
+    }
+
     private static Set<PlatformEnum> toApiPlatformSet(Set<Platform> platforms) {
         return platforms.stream()
                 .map(Platform::name)
@@ -160,6 +183,10 @@ record AnnouncementMapper() {
                 .map(UserKind::name)
                 .map(UserKindEnum::fromValue)
                 .collect(Collectors.toSet());
+    }
+
+    private static AnnouncementIconEnum toApiIcon(AnnouncementIcon icon) {
+        return AnnouncementIconEnum.fromValue(icon.name());
     }
 
     private static AnnouncementContents toApiContents(

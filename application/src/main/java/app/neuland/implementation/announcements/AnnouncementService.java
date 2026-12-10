@@ -65,7 +65,9 @@ public class AnnouncementService implements AnnouncementUseCase {
                 announcement.endDateTime(),
                 announcement.priority(),
                 announcement.url(),
-                announcement.imageUrl()
+                announcement.imageUrl(),
+                announcement.dismissible(),
+                announcement.icon()
         );
 
         Announcement saved = announcementRepository.save(updated);
